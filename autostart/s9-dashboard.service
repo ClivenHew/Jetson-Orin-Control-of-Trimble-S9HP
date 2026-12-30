@@ -1,0 +1,14 @@
+[Unit]
+Description=Trimble S9 HP control for the web dashboard
+Wants=network-online.target
+After=network-online.target bluetooth.service tailscaled.service
+
+[Service]
+User=jetson
+WorkingDirectory=/home/jetson/Jetson-Orin-Control-of-Trimble-S9HP
+ExecStart=/usr/bin/python3 -u /home/jetson/Jetson-Orin-Control-of-Trimble-S9HP/dashboardMain.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

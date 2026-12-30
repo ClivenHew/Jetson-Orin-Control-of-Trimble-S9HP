@@ -1,7 +1,7 @@
 import time
 from logData import log_data
 
-def set_target_multiTrack_searchLock(trimbleSerial, logFile, status):
+def set_target_multiTrack_searchLock(trimbleSerial, logFile, status, targetID=None):
     try:
         status["backgroundStreamEnabled"] = False
         commandTimeout = 10
@@ -12,7 +12,14 @@ def set_target_multiTrack_searchLock(trimbleSerial, logFile, status):
         commandStartTime = time.monotonic()
         previousCountdown = None
 
+        #The dashboard passes the ID in; the menu asks for it
         while True:
+            if targetID is not None:
+                if not 1 <= targetID <= 8:
+                    raise ValueError("Prism ID must be from 1 to 8")
+                status["targetID"] = targetID
+                break
+
             try:
                 status["targetID"] = int(input("Enter active prism target ID: "))
 

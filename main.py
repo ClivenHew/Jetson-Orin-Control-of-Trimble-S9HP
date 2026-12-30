@@ -36,6 +36,9 @@ logFileName = str(
     / f"TrimbleLog_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
 )
 
+#Create the log and measurement folders if they do not exist yet
+Path(logFileName).parent.joinpath("Measurements").mkdir(parents=True, exist_ok=True)
+
 #Disconnect from the Trimble device
 deviceLogout1 = [
     0x13, 0x07, 0x00, 0x01, 0x02, 0x5B, 0x40, 0xC0

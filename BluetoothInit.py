@@ -160,6 +160,7 @@ def bluetooth_init_trimble(status, logFile, currentAngles, turnTotalStation, sea
                             #Listen for handshake acknowledgement
                             if b'\x2B\x3E\x00\x00\x00\x0A\x00' in trimbleBuffer:
                                 print("Handshake received.\n")
+                                status["initStep"] = "handshake"
                                 log_data(trimbleBuffer, logFile)
                                 #Clear buffer
                                 trimbleBuffer.clear()
@@ -254,6 +255,7 @@ def bluetooth_init_trimble(status, logFile, currentAngles, turnTotalStation, sea
                             #Listen for authentication 2 acknowledgement
                             if (authentication2Received == False and b'\x2B\x0C\x00\x02\x00\x0C\x01\x02' in trimbleBuffer):
                                 print("Device Authentication 2 received.\n")
+                                status["initStep"] = "auth"
                                 authentication2Received = True
 
                                 # Remove data through the authentication frame.
@@ -425,6 +427,7 @@ def bluetooth_init_trimble(status, logFile, currentAngles, turnTotalStation, sea
                             #If success response found
                             if success in trimbleBuffer:
                                 print("Response to Challenge successful.\n")
+                                status["initStep"] = "challenge"
                                 log_data(trimbleBuffer, logFile)
                                 #Clear buffer
                                 trimbleBuffer.clear()
@@ -1116,6 +1119,7 @@ def bluetooth_init_trimble(status, logFile, currentAngles, turnTotalStation, sea
                             #Listen for acknowledgement
                             if b'\x12\x08\x00\x02\x01\x87\x80\x00\xC0' in trimbleBuffer:
                                 print("Initialization 13 received.\n")
+                                status["initStep"] = "init"
                                 #Set variables that connection is established
                                 status["trimbleConnection"] = True
                                 log_data(trimbleBuffer, logFile)

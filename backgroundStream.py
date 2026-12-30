@@ -1,3 +1,4 @@
+import time
 from logData import log_data
 
 
@@ -253,6 +254,9 @@ def capture_stream(
 
             streamBuffer.extend(received)
 
+            #Any data at all shows that the link is alive (used by dashboardMain.py)
+            status["lastReceiveTime"] = time.monotonic()
+
             # Prevent malformed or unterminated input from growing forever.
             if len(streamBuffer) > maximumBufferSize:
                 safe_log(
@@ -353,6 +357,7 @@ def capture_stream(
 
                 try:
                     process_stream_packet(packet)
+                    status["lastStreamTime"] = time.monotonic()
 
                 except Exception as error:
                     # A malformed packet must not terminate the reader.
